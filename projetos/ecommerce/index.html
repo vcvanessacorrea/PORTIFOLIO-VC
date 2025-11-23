@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-commerce | Vanessa Corrêa</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>E-commerce Simples</h1>
+    <p>Escolha seus produtos favoritos</p>
+</header>
+
+<main class="products-container">
+    <!-- Produtos carregados pelo JS -->
+</main>
+
+<!-- Carrinho lateral -->
+<div id="cart" class="cart">
+    <h2>Carrinho</h2>
+    <div id="cart-items"></div>
+    <div class="cart-total">
+        <p>Total: R$ <span id="total">0.00</span></p>
+    </div>
+    <button class="btn-final" onclick="finalizarCompra()">Finalizar Compra</button>
+    <button class="close-cart" onclick="toggleCart()">Fechar</button>
+</div>
+
+<button class="open-cart" onclick="toggleCart()">🛒 Ver carrinho</button>
+
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Financeiro - Vanessa Corrêa</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+    /* ===== RESET ===== */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+        background-color: #f4f6f8;
+        color: #333;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+        background-color: #4b6cb7;
+        color: #fff;
+        padding: 20px 40px;
+        text-align: center;
+    }
+
+    header h1 {
+        font-size: 1.8em;
+    }
+
+    /* ===== DASHBOARD CONTAINER ===== */
+    .dashboard {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+        padding: 30px 40px;
+        max-width: 1200px;
+        margin: auto;
+    }
+
+    /* ===== RESUMO ===== */
+    .summary {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: space-between;
+    }
+
+    .card-summary {
+        flex: 1 1 200px;
+        background-color: #fff;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        text-align: center;
+        transition: transform 0.2s;
+    }
+
+    .card-summary:hover { transform: translateY(-5px); }
+
+    .card-summary h2 {
+        font-size: 1.5em;
+        margin-bottom: 10px;
+    }
+
+    .card-summary p {
+        font-size: 1.2em;
+        font-weight: bold;
+        color: #4b6cb7;
+    }
+
+    /* ===== GRÁFICO ===== */
+    .chart-container {
+        background-color: #fff;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        display: flex;
+        justify-content: center;
+    }
+
+    .chart-container canvas {
+        width: 200px !important;
+        height: 200px !important;
+    }
+
+    /* ===== TABELA ===== */
+    .transactions {
+        background-color: #fff;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    table th, table td {
+        padding: 12px 15px;
+        text-align: left;
+    }
+
+    table th {
+        background-color: #4b6cb7;
+        color: #fff;
+        border-radius: 8px;
+    }
+
+    table tr:nth-child(even) {
+        background-color: #f2f2f2;
+    }
+
+    /* ===== BOTÕES ===== */
+    .buttons {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 15px;
+    }
+
+    .buttons button {
+        background-color: #4b6cb7;
+        color: #fff;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .buttons button:hover {
+        background-color: #3a5499;
+    }
+
+    @media (max-width: 768px) {
+        .summary { flex-direction: column; }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Dashboard Financeiro</h1>
+</header>
+
+<div class="dashboard">
+
+    <!-- Resumo -->
+    <div class="summary">
+        <div class="card-summary">
+            <h2>Saldo</h2>
+            <p id="saldo">R$ 0,00</p>
+        </div>
+        <div class="card-summary">
+            <h2>Receitas</h2>
+            <p id="receitas">R$ 0,00</p>
+        </div>
+        <div class="card-summary">
+            <h2>Despesas</h2>
+            <p id="despesas">R$ 0,00</p>
+        </div>
+    </div>
+
+    <!-- Gráfico de Despesas -->
+    <div class="chart-container">
+        <canvas id="despChart"></canvas>
+    </div>
+
+    <!-- Tabela de Transações -->
+    <div class="transactions">
+        <div class="buttons">
+            <button onclick="addTransaction('receita')">Adicionar Receita</button>
+            <button onclick="addTransaction('despesa')">Adicionar Despesa</button>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Descrição</th>
+                    <th>Categoria</th>
+                    <th>Tipo</th>
+                    <th>Valor (R$)</th>
+                </tr>
+            </thead>
+            <tbody id="transTable">
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<script>
+let transactions = [
+    { descricao: "Salário", categoria: "Renda", tipo: "receita", valor: 5000 },
+    { descricao: "Aluguel", categoria: "Moradia", tipo: "despesa", valor: 1500 },
+    { descricao: "Supermercado", categoria: "Alimentação", tipo: "despesa", valor: 700 },
+    { descricao: "Freelance", categoria: "Renda Extra", tipo: "receita", valor: 800 },
+];
+
+// Função para atualizar resumo
+function updateSummary() {
+    const receitas = transactions.filter(t => t.tipo === "receita").reduce((sum,t) => sum + t.valor,0);
+    const despesas = transactions.filter(t => t.tipo === "despesa").reduce((sum,t) => sum + t.valor,0);
+    const saldo = receitas - despesas;
+
+    document.getElementById("saldo").innerText = `R$ ${saldo.toFixed(2)}`;
+    document.getElementById("receitas").innerText = `R$ ${receitas.toFixed(2)}`;
+    document.getElementById("despesas").innerText = `R$ ${despesas.toFixed(2)}`;
+}
+
+// Função para preencher tabela
+function updateTable() {
+    const tbody = document.getElementById("transTable");
+    tbody.innerHTML = "";
+    transactions.forEach(t => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+            <td>${t.descricao}</td>
+            <td>${t.categoria}</td>
+            <td>${t.tipo}</td>
+            <td>${t.valor.toFixed(2)}</td>
+        `;
+        tbody.appendChild(row);
+    });
+}
+
+// Função para adicionar transação
+function addTransaction(tipo) {
+    const descricao = prompt("Descrição:");
+    const categoria = prompt("Categoria:");
+    const valor = parseFloat(prompt("Valor:"));
+    if(descricao && categoria && !isNaN(valor)) {
+        transactions.push({ descricao, categoria, tipo, valor });
+        updateDashboard();
+    }
+}
+
+// Função para atualizar dashboard
+function updateDashboard() {
+    updateSummary();
+    updateTable();
+    updateChart();
+}
+
+// Gráfico de Pizza
+let chart;
+function updateChart() {
+    const categorias = {};
+    transactions.filter(t => t.tipo === "despesa").forEach(t => {
+        if(categorias[t.categoria]) categorias[t.categoria] += t.valor;
+        else categorias[t.categoria] = t.valor;
+    });
+
+    const data = {
+        labels: Object.keys(categorias),
+        datasets: [{
+            data: Object.values(categorias),
+            backgroundColor: ['#4b6cb7','#3a5499','#7f8ca0','#a0b0d5','#b0c4de'],
+        }]
+    };
+
+    if(chart) chart.destroy();
+    const ctx = document.getElementById('despChart').getContext('2d');
+    chart = new Chart(ctx, { type: 'pie', data });
+}
+
+// Inicializar
+updateDashboard();
+</script>
+
+</body>
+</html>
+

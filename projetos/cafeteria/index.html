@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cafeteria - Vanessa Corrêa</title>
+<style>
+    /* ===== RESET ===== */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+        background-color: #f6f0eb;
+        color: #4b3c2a;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 40px;
+        background-color: #a57c55;
+    }
+
+    nav .name {
+        font-size: 1.6em;
+        font-weight: bold;
+        color: #fff;
+    }
+
+    nav .nav-buttons button {
+        background-color: transparent;
+        border: 2px solid #fff;
+        color: #fff;
+        padding: 8px 15px;
+        margin-left: 15px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    nav .nav-buttons button:hover {
+        background-color: #fff;
+        color: #4b3c2a;
+    }
+
+    /* ===== CARROSSEL ===== */
+    .carousel {
+        width: 100%;
+        height: 80vh;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .carousel img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        position: absolute;
+        top: 0;
+        left: 0;
+        opacity: 0;
+        transition: opacity 1s ease-in-out;
+    }
+
+    .carousel img.active {
+        opacity: 1;
+    }
+
+    .carousel-text {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: #fff;
+        text-align: center;
+        background: rgba(0,0,0,0.4);
+        padding: 20px 40px;
+        border-radius: 15px;
+    }
+
+    .carousel-text h1 {
+        font-size: 2.5em;
+        margin-bottom: 10px;
+    }
+
+    .carousel-text p {
+        font-size: 1.2em;
+    }
+
+    /* Setas */
+    .prev, .next {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background-color: rgba(0,0,0,0.4);
+        color: #fff;
+        border: none;
+        font-size: 2em;
+        padding: 10px 15px;
+        cursor: pointer;
+        border-radius: 50%;
+        transition: 0.3s;
+    }
+
+    .prev:hover, .next:hover {
+        background-color: rgba(0,0,0,0.7);
+    }
+
+    .prev { left: 20px; }
+    .next { right: 20px; }
+
+    /* ===== CARDS ===== */
+    .section-title {
+        text-align: center;
+        font-size: 2em;
+        margin: 40px 0 20px;
+        color: #4b3c2a;
+    }
+
+    .products {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        padding: 0 50px 50px;
+    }
+
+    .card {
+        background-color: #fff8f0;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        transition: transform 0.3s;
+    }
+
+    .card:hover { transform: translateY(-5px); }
+
+    .card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+    }
+
+    .card-content {
+        padding: 15px;
+        text-align: center;
+    }
+
+    .card-content h3 { margin-bottom: 10px; color: #4b3c2a; }
+    .card-content p { font-size: 0.9em; margin-bottom: 15px; }
+
+    .card-content button {
+        background-color: #a57c55;
+        color: #fff;
+        padding: 8px 15px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .card-content button:hover { background-color: #4b3c2a; }
+
+    /* ===== CONTATO ===== */
+    #contato {
+        text-align: center;
+        padding: 50px 20px;
+        background-color: #f0ebe3;
+    }
+
+    #contato h2 { font-size: 2em; margin-bottom: 20px; color: #4b3c2a; }
+    #contato p { margin-bottom: 10px; }
+
+    #contato iframe {
+        border-radius: 15px;
+        width: 100%;
+        max-width: 600px;
+        height: 400px;
+        margin-top: 20px;
+        border: 0;
+    }
+
+    @media (max-width: 768px) {
+        .carousel-text h1 { font-size: 1.8em; }
+        .carousel-text p { font-size: 1em; }
+    }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="name">Cafeteria</div>
+    <div class="nav-buttons">
+        <button onclick="window.location.href='index.html'">Home</button>
+        <button onclick="window.location.href='#products'">Produtos</button>
+        <button onclick="window.location.href='#contato'">Contato</button>
+    </div>
+</nav>
+
+<!-- CARROSSEL -->
+<section class="carousel">
+    <img src="https://images.pexels.com/photos/302902/pexels-photo-302902.jpeg" class="active" alt="Cafeteria">
+    <img src="https://images.pexels.com/photos/302896/pexels-photo-302896.jpeg" alt="Café">
+    <img src="https://images.pexels.com/photos/302898/pexels-photo-302898.jpeg" alt="Bolo">
+    <div class="carousel-text">
+        <h1>Bem-vindo à Cafeteria</h1>
+        <p>Delicie-se com nossos cafés e doces artesanais</p>
+    </div>
+    <button class="prev" onclick="changeSlide(-1)">&#10094;</button>
+    <button class="next" onclick="changeSlide(1)">&#10095;</button>
+</section>
+
+
+<!-- SEÇÃO NOSSA HISTÓRIA -->
+<section id="historia" style="background-color: #f0ebe3; padding: 50px 20px; text-align: center;">
+    <h2 style="font-size: 2em; color: #4b3c2a; margin-bottom: 20px;">Nossa História</h2>
+    <p style="max-width: 800px; margin: 0 auto; font-size: 1.1em; line-height: 1.8; color: #4b3c2a;">
+        Fundada em 2020, nossa cafeteria nasceu do amor pelo café e pelos momentos especiais que ele proporciona. 
+        Com uma seleção cuidadosa de grãos e receitas artesanais, buscamos oferecer experiências únicas aos nossos clientes. 
+        Cada xícara que servimos carrega dedicação, sabor e aconchego.
+    </p>
+</section>
+
+
+<!-- PRODUTOS -->
+<h2 class="section-title">Nossos Cafés</h2>
+<section id="products" class="products">
+    <div class="card">
+        <img src="https://images.pexels.com/photos/302896/pexels-photo-302896.jpeg" alt="Cappuccino">
+        <div class="card-content">
+            <h3>Cappuccino</h3>
+            <p>Delicioso cappuccino cremoso com chocolate</p>
+            <button>Comprar</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="https://images.pexels.com/photos/302897/pexels-photo-302897.jpeg" alt="Latte">
+        <div class="card-content">
+            <h3>Latte</h3>
+            <p>Café latte suave com espuma de leite</p>
+            <button>Comprar</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="https://images.pexels.com/photos/302898/pexels-photo-302898.jpeg" alt="Bolo de Chocolate">
+        <div class="card-content">
+            <h3>Bolo de Chocolate</h3>
+            <p>Bolo caseiro de chocolate, macio e delicioso</p>
+            <button>Comprar</button>
+        </div>
+    </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+    <h2>Contato</h2>
+    <p>Email: contato@cafeteria.com</p>
+    <p>Telefone: (92) 99999-9999</p>
+    <p>Endereço: Rua do Café, 123 - Manaus/AM</p>
+
+    <!-- MAPA -->
+    <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3934.034292760996!2d-60.02471548493701!3d-3.1186647966960287!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x926c91ab7fbeec3b%3A0x123456789abcdef0!2sRua%20do%20Caf%C3%A9%2C%20123%2C%20Manaus%2C%20AM!5e0!3m2!1spt-BR!2sbr!4v1697742171687!5m2!1spt-BR!2sbr"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+</section>
+
+<script>
+let currentSlide = 0;
+const slides = document.querySelectorAll('.carousel img');
+
+function showSlide(index) {
+    slides.forEach((slide) => slide.classList.remove('active'));
+    slides[index].classList.add('active');
+    currentSlide = index;
+}
+
+function changeSlide(direction) {
+    currentSlide += direction;
+    if (currentSlide >= slides.length) currentSlide = 0;
+    if (currentSlide < 0) currentSlide = slides.length - 1;
+    showSlide(currentSlide);
+}
+
+// Rotação automática
+setInterval(() => { changeSlide(1); }, 5000);
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+

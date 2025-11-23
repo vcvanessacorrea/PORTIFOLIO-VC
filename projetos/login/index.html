@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - Vanessa Corrêa</title>
+<style>
+    /* ===== RESET ===== */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #4b6cb7, #182848);
+        color: #fff;
+    }
+
+    .login-container {
+        background-color: rgba(255,255,255,0.1);
+        padding: 40px 30px;
+        border-radius: 15px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        width: 100%;
+        max-width: 400px;
+        text-align: center;
+        backdrop-filter: blur(5px);
+    }
+
+    .login-container h1 {
+        margin-bottom: 30px;
+        font-size: 2em;
+        color: #fff;
+    }
+
+    .login-container input {
+        width: 100%;
+        padding: 12px 15px;
+        margin-bottom: 20px;
+        border: none;
+        border-radius: 8px;
+        font-size: 1em;
+    }
+
+    .login-container button {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        background-color: #4b6cb7;
+        color: #fff;
+        font-size: 1.1em;
+        cursor: pointer;
+        transition: background 0.3s;
+    }
+
+    .login-container button:hover {
+        background-color: #3a5499;
+    }
+
+    .login-container a {
+        display: block;
+        margin-top: 15px;
+        color: #c0c0ff;
+        text-decoration: none;
+        font-size: 0.9em;
+    }
+
+    .login-container a:hover {
+        text-decoration: underline;
+    }
+</style>
+</head>
+<body>
+
+<div class="login-container">
+    <h1>Login</h1>
+    <input type="text" placeholder="Usuário ou Email" id="username">
+    <input type="password" placeholder="Senha" id="password">
+    <button onclick="login()">Entrar</button>
+    <a href="#">Esqueceu a senha?</a>
+</div>
+
+<script>
+function login() {
+    const user = document.getElementById('username').value;
+    const pass = document.getElementById('password').value;
+
+    if(user === "" || pass === "") {
+        alert("Por favor, preencha todos os campos!");
+        return;
+    }
+
+    // Simulação de login (apenas exemplo)
+    if(user === "admin" && pass === "1234") {
+        alert("Login bem-sucedido!");
+        // Redirecionar para outra página (ex: dashboard)
+        window.location.href = "../dashboard/index.html";
+    } else {
+        alert("Usuário ou senha incorretos!");
+    }
+}
+</script>
+
+</body>
+</html>

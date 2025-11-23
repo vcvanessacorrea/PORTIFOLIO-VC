@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio - Vanessa Corrêa</title>
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+        background: url('https://images.unsplash.com/photo-1508780709619-79562169bc64?auto=format&fit=crop&w=1950&q=80') no-repeat center center fixed;
+        background-size: cover;
+        color: white;
+    }
+
+    body::before {
+        content: "";
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: rgba(0,0,0,0.6);
+        z-index: -1;
+    }
+
+    .hero {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 40px;
+        width: 90%;
+        max-width: 1200px;
+        margin: 60px auto;
+    }
+
+    /* Lado esquerdo */
+    .hero-left {
+        flex: 1;
+        min-width: 300px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 20px;
+    }
+
+    .hero-left h1 { font-size: 2em; color: #B0C4DE; }
+    .hero-left p { color: #D3D3D3; }
+
+    .foto-container {
+        width: 280px;
+        height: 280px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 5px solid #B0C4DE;
+        box-shadow: 0 0 20px #B0C4DE;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .foto-container img { width: 100%; height: 100%; object-fit: cover; }
+
+    .titulo-icones {
+        font-size: 1.4em;
+        color: #B0C4DE;
+        letter-spacing: 1px;
+    }
+
+    .icon-container {
+        display: flex;
+        gap: 35px;
+        justify-content: center;
+        font-size: 3em;
+    }
+
+    .icon-html { color: #E34F26; }
+    .icon-css { color: #1572B6; }
+    .icon-js { color: #F7DF1E; }
+    .icon-github { color: #D3D3D3; }
+
+    .icon-container a { transition: transform 0.3s; }
+    .icon-container a:hover { transform: scale(1.2); color: #87CEFA; }
+
+    /* Lado direito */
+    .hero-right {
+        flex: 1;
+        min-width: 300px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .card-sobre {
+        background: rgba(0,0,0,0.8);
+        border-radius: 15px;
+        padding: 25px;
+        text-align: center;
+        max-width: 400px;
+        color: white;
+        box-shadow: 0 0 20px #B0C4DE;
+    }
+
+    .card-sobre h2 { color: #B0C4DE; margin-bottom: 15px; }
+    .card-sobre p { font-size: 1em; line-height: 1.5; }
+
+    .button-container {
+        margin-top: 20px;
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .btn {
+        padding: 12px 25px;
+        border: 2px solid #B0C4DE;
+        border-radius: 25px;
+        background: rgba(176,196,222,0.2);
+        color: white;
+        font-size: 1em;
+        cursor: pointer;
+        transition: background 0.3s, color 0.3s;
+    }
+
+    .btn:hover { background: #4682B4; color: white; }
+
+    /* Modais */
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0; top: 0;
+        width: 100%; height: 100%;
+        background-color: rgba(0,0,0,0.6);
+        justify-content: center;
+        align-items: center;
+    }
+
+    .modal-content {
+        background-color: #1a1a1a;
+        border: 2px solid #B0C4DE;
+        border-radius: 15px;
+        padding: 20px;
+        width: 90%;
+        max-width: 500px;
+        color: #B0C4DE;
+        position: relative;
+        box-shadow: 0 0 20px #B0C4DE;
+    }
+
+    .fechar {
+        position: absolute;
+        top: 15px;
+        right: 20px;
+        font-size: 2em;
+        color: #B0C4DE;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    /* Projetos */
+    .projetos { width: 100%; text-align: center; padding: 60px 0; color: #B0C4DE; }
+    .titulo-projetos { font-size: 2.2em; margin-bottom: 40px; letter-spacing: 2px; }
+    .cards-projetos {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 25px;
+        justify-content: center;
+    }
+
+    .card-projeto {
+        background: rgba(0,0,0,0.6);
+        border: 2px solid #B0C4DE;
+        border-radius: 20px;
+        width: 260px;
+        padding: 18px;
+        text-align: center;
+        transition: 0.3s;
+    }
+
+    .card-projeto:hover { transform: scale(1.05); box-shadow: 0 0 20px #4682B4; }
+    .card-projeto img { width: 100%; height: 150px; object-fit: cover; border-radius: 12px; margin-bottom: 15px; }
+    .card-projeto h3 { margin-bottom: 10px; font-size: 1.2em; color: #D3D3D3; }
+    .card-projeto p { color: #D3D3D3; font-size: 0.9em; margin-bottom: 15px; }
+    .card-projeto .btn { padding: 10px 20px; border: 2px solid #B0C4DE; background: rgba(176,196,222,0.2); border-radius: 25px; color: white; cursor: pointer; transition: 0.3s ease; text-decoration: none; display: inline-block; }
+    .card-projeto .btn:hover { background: #4682B4; color: white; }
+
+    @media (max-width: 768px) {
+        .hero { flex-direction: column; align-items: center; }
+        .cards-projetos { flex-direction: column; align-items: center; }
+    }
+</style>
+</head>
+<body>
+
+<!-- Seção Hero -->
+<section class="hero">
+    <div class="hero-left">
+        <div class="texto">
+            <h1>Olá, Seja Bem-vindo(a)!</h1>
+            <p>Aqui você pode conhecer meus projetos e o meu trabalho.</p>
+        </div>
+
+        <div class="foto-container">
+            <img src="imagens/eu.jpeg" alt="Foto Vanessa Corrêa">
+        </div>
+
+        <h2 class="titulo-icones">Frontend Developer</h2>
+        <div class="icon-container">
+            <a href="html-projeto/index.html" target="_blank" class="icon-html"><i class="fab fa-html5"></i></a>
+            <a href="css-projeto/index.html" target="_blank" class="icon-css"><i class="fab fa-css3-alt"></i></a>
+            <a href="js-projeto/index.html" target="_blank" class="icon-js"><i class="fab fa-js"></i></a>
+            <a href="https://github.com/vcvanessacorrea" target="_blank" class="icon-github"><i class="fab fa-github"></i></a>
+        </div>
+    </div>
+
+    <div class="hero-right">
+        <div class="card-sobre">
+            <h2>Sobre Mim</h2>
+            <p>Olá, me chamo Vanessa Corrêa e atualmente estudo HTML, CSS, JS e REACT com foco na criação de interfaces web modernas, responsivas e voltadas à boa experiência do usuário.</p>
+            <div class="button-container">
+                <button class="btn" onclick="abrirModal('soft-skills')">Soft Skills</button>
+                <button class="btn" onclick="abrirModal('contato')">Contato</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Modais -->
+<div id="soft-skills" class="modal">
+    <div class="modal-content">
+        <span class="fechar" onclick="fecharModal('soft-skills')">&times;</span>
+        <h2>Soft Skills</h2>
+        <ul>
+            <li>💬 Comunicação eficaz</li>
+            <li>🤝 Trabalho em equipe</li>
+            <li>🎨 Criatividade</li>
+            <li>💪 Resiliência</li>
+            <li>❤️ Empatia</li>
+            <li>📅 Organização</li>
+        </ul>
+    </div>
+</div>
+
+<div id="contato" class="modal">
+    <div class="modal-content">
+        <span class="fechar" onclick="fecharModal('contato')">&times;</span>
+        <h2>Contato</h2>
+        <ul>
+            <li> Gmail: vcvanessacorreabr@gmail.com</li>
+            <li> Celular: (92) 99110-5142</li>
+            <li> Linkedin: <a href="https://www.linkedin.com/in/vcvanessacorrea/" target="_blank" style="color: #B0C4DE;">vanessacorrea</a></li>
+            <li> Instagram: <a href="https://instagram.com/vcvanessacorrea" target="_blank" style="color:#B0C4DE;">@vcvanessacorrea</a></li>
+        </ul>
+    </div>
+</div>
+
+<!-- Projetos -->
+<section id="projetos" class="projetos">
+    <h2 class="titulo-projetos">PROJETOS</h2>
+    <div class="cards-projetos">
+        <div class="card-projeto">
+            <img src="https://images.pexels.com/photos/8938660/pexels-photo-8938660.jpeg" alt="E-commerce Simples">
+            <h3>E-commerce Simples</h3>
+            
+            <a href="projetos/ecommerce/index.html" target="_blank" class="btn">Ver Projeto</a>
+        </div>
+
+        <div class="card-projeto">
+            <img src="https://images.pexels.com/photos/1855214/pexels-photo-1855214.jpeg" alt="Cafeteria">
+            <h3>Cafeteria</h3>
+           
+            <a href="projetos/cafeteria/index.html" target="_blank" class="btn">Ver Projeto</a>
+        </div>
+
+        <div class="card-projeto">
+            <img src="https://images.pexels.com/photos/34862508/pexels-photo-34862508.jpeg" alt="Dashboard Financeiro">
+            <h3>Dashboard Financeiro</h3>
+          
+            <a href="projetos/dashboard/index.html" target="_blank" class="btn">Ver Projeto</a>
+        </div>
+
+        <div class="card-projeto">
+            <img src="https://images.pexels.com/photos/3584973/pexels-photo-3584973.jpeg" alt="Login Page">
+            <h3>Login</h3>
+            
+            <a href="projetos/login/index.html" target="_blank" class="btn">Ver Projeto</a>
+        </div>
+    </div>
+</section>
+
+<script>
+function abrirModal(id) { document.getElementById(id).style.display = "flex"; }
+function fecharModal(id) { document.getElementById(id).style.display = "none"; }
+
+window.onclick = function (event) {
+    const modais = document.querySelectorAll(".modal");
+    modais.forEach(modal => {
+        if (event.target === modal) { modal.style.display = "none"; }
+    });
+}
+</script>
+
+</body>
+</html>
