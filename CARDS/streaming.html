@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>CineStream</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', Arial, sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at top, #020617, #000);
+            color: white;
+        }
+
+        /* ===== TOPO NOVO ===== */
+        .topo {
+            background: linear-gradient(180deg, #020617, #000);
+            border-bottom: 1px solid #1e293b;
+            padding-bottom: 50px;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 25px 30px;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            color: #38bdf8;
+            text-shadow: 0 0 15px #38bdf855;
+        }
+
+        .menu {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        .menu li {
+            cursor: pointer;
+            color: #cbd5f5;
+            transition: 0.3s;
+        }
+
+        .menu li:hover {
+            color: #38bdf8;
+        }
+
+        .busca {
+            background: linear-gradient(135deg, #020617, #020617cc);
+            border: 2px solid #38bdf8;
+            padding: 12px 20px;
+            border-radius: 999px;
+            color: white;
+            outline: none;
+            font-size: 14px;
+            box-shadow: 0 0 12px #38bdf844;
+            transition: 0.3s;
+            min-width: 220px;
+        }
+
+        .busca::placeholder {
+            color: #94a3b8;
+        }
+
+        .busca:focus {
+            box-shadow: 0 0 20px #38bdf8aa;
+            background: #020617;
+            transform: scale(1.03);
+        }
+
+
+        .hero {
+            text-align: center;
+            margin-top: 40px;
+            padding: 0 20px;
+        }
+
+        .hero h2 {
+            font-size: 2.6rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #38bdf8, #0ea5e9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: #94a3b8;
+            font-size: 1.1rem;
+        }
+
+        /* ===== CARDS ===== */
+
+        .container {
+            padding: 50px 20px;
+            max-width: 1350px;
+            margin: auto;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: linear-gradient(180deg, #020617, #020617ee);
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, transparent, #38bdf833, transparent);
+            opacity: 0;
+            transition: 0.4s;
+        }
+
+        .card:hover::after {
+            opacity: 1;
+        }
+
+        .card:hover {
+            transform: translateY(-12px) scale(1.04);
+        }
+
+        .card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-content {
+            padding: 18px 18px 22px;
+        }
+
+        .tag {
+            display: block;
+            /* antes era inline-block */
+            width: fit-content;
+            margin: 0 auto 12px;
+            /* CENTRALIZA */
+            background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+            color: #020617;
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+
+        .card-content h3 {
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+
+        .btn {
+  display: block;
+  text-align: center;
+  background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+  color: #020617;
+  padding: 11px;
+  border-radius: 999px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: 0.3s ease;
+  box-shadow: 0 0 0 transparent;
+}
+
+.btn:hover {
+  filter: brightness(1.2);
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 10px 25px #38bdf888;
+}
+
+    </style>
+</head>
+
+<body>
+
+    <!-- TOPO NOVO -->
+    <header class="topo">
+        <nav class="nav">
+            <h1 class="logo">CineStream</h1>
+
+            <ul class="menu">
+                <li>Início</li>
+                <li>Filmes</li>
+                <li>Séries</li>
+                <li>Minha Lista</li>
+            </ul>
+
+            <input type="text" placeholder="Buscar filmes..." class="busca">
+        </nav>
+
+        <div class="hero">
+            <h2>Os melhores filmes e séries em um só lugar</h2>
+            <p>Assista onde quiser, quando quiser. Experiência premium.</p>
+        </div>
+    </header>
+
+    <!-- SEUS CARDS -->
+    <section class="container">
+        <div class="grid">
+
+            <div class="card">
+                <img src="https://images.pexels.com/photos/1870438/pexels-photo-1870438.jpeg">
+                <div class="card-content">
+                    <span class="tag">Ação</span>
+                    <h3>Zona de Perigo</h3>
+                    <a href="#" class="btn">Assistir</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.pexels.com/photos/66134/pexels-photo-66134.jpeg">
+                <div class="card-content">
+                    <span class="tag">Drama</span>
+                    <h3>Vidas Cruzadas</h3>
+                    <a href="#" class="btn">Assistir</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.pexels.com/photos/2510428/pexels-photo-2510428.jpeg">
+                <div class="card-content">
+                    <span class="tag">Suspense</span>
+                    <h3>Sem Escapatória</h3>
+                    <a href="#" class="btn">Assistir</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.pexels.com/photos/2873486/pexels-photo-2873486.jpeg">
+                <div class="card-content">
+                    <span class="tag">Comédia</span>
+                    <h3>Caos Em Dobro</h3>
+                    <a href="#" class="btn">Assistir</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+</body>
+
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Plataforma - Planos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+      font-family: 'Inter', Arial, sans-serif;
+    }
+    body {
+      background: radial-gradient(circle at top, #020617, #000);
+      color: white;
+      min-height: 100vh;
+    }
+    header {
+      padding: 40px 20px;
+      text-align: center;
+      background: linear-gradient(90deg, #020617, #020617cc);
+      border-bottom: 1px solid #1e293b;
+    }
+    header h1 {
+      color: #38bdf8; font-size: 2.5rem; letter-spacing: 1px; margin-bottom: 8px;
+    }
+    header p {
+      color: #94a3b8; font-size: 1rem;
+    }
+    .container {
+      padding: 60px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+    }
+    .plan-card {
+      background: linear-gradient(180deg, #020617, #020617ee);
+      border-radius: 28px;
+      padding: 32px 24px;
+      box-shadow: 0 20px 40px rgba(0,0,0,.6);
+      transition: 0.4s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .plan-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 30px 60px rgba(0,0,0,.8);
+    }
+    .plan-price {
+      font-size: 2.8rem;
+      color: #38bdf8;
+      margin: 16px 0;
+    }
+    .plan-name {
+      font-size: 1.4rem;
+      margin-top: 10px;
+    }
+    .plan-features {
+      list-style: none;
+      margin: 20px 0;
+      padding: 0;
+      text-align: left;
+      color: #cbd5f5;
+    }
+    .plan-features li {
+      margin-bottom: 10px;
+    }
+    .plan-btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+      color: #020617;
+      padding: 12px 28px;
+      border-radius: 999px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: 0.3s;
+      margin-top: auto;
+    }
+    .plan-btn:hover {
+      filter: brightness(1.2);
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Plataforma</h1>
+    <p>Escolha o plano ideal e comece seus estudos hoje mesmo</p>
+  </header>
+
+  <section class="container">
+    <div class="plans-grid">
+
+      <!-- Plano Básico -->
+      <div class="plan-card">
+        <div class="plan-name">Plano Básico</div>
+        <div class="plan-price">R$29/mês</div>
+        <ul class="plan-features">
+          <li>✔ Acesso a 50 cursos</li>
+          <li>✔ Certificados</li>
+          <li>✔ Acesso vitalício</li>
+        </ul>
+        <a href="#" class="plan-btn">Assinar</a>
+      </div>
+
+      <!-- Plano Profissional -->
+      <div class="plan-card">
+        <div class="plan-name">Plano Pro</div>
+        <div class="plan-price">R$59/mês</div>
+        <ul class="plan-features">
+          <li>✔ Acesso a 180+ cursos</li>
+          <li>✔ Projetos reais + feedback</li>
+          <li>✔ Comunidade e suporte</li>
+        </ul>
+        <a href="#" class="plan-btn">Assinar</a>
+      </div>
+
+      <!-- Plano Premium -->
+      <div class="plan-card">
+        <div class="plan-name">Plano Premium</div>
+        <div class="plan-price">R$99/mês</div>
+        <ul class="plan-features">
+          <li>✔ Tudo do Pro</li>
+          <li>✔ Mentorias individuais</li>
+          <li>✔ Aulas ao vivo & bônus extra</li>
+        </ul>
+        <a href="#" class="plan-btn">Assinar</a>
+      </div>
+
+    </div>
+  </section>
+
+</body>
+</html>
