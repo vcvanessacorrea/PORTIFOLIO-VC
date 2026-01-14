@@ -25,5 +25,5 @@ Vamos nos conectar!
 - **Email:** [vcvanessacorreabr@gmail.com](mailto:vcvanessacorreabr@gmail.com)  
 - **Celular:** (92) 99110-5142  
 - **LinkedIn:** [vanessacorrea](https://www.linkedin.com/in/vcvanessacorrea/)  
-- **Instagram:** [@vcvanessacorrea](https://instagram.com/vcvanessacorrea)  
+ 
 
