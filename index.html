@@ -1,342 +1,406 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Portfolio - Vanessa Corrêa</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Vanessa Corrêa</title>
 
-<!-- Font Awesome -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-<style>
-    body {
-        margin: 0;
-        padding: 0;
-        font-family: Arial, sans-serif;
-        background: url('https://images.unsplash.com/photo-1508780709619-79562169bc64?auto=format&fit=crop&w=1950&q=80') no-repeat center center fixed;
-        background-size: cover;
-        color: white;
-    }
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: url('https://images.unsplash.com/photo-1508780709619-79562169bc64?auto=format&fit=crop&w=1950&q=80') no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+        }
 
-    body::before {
-        content: "";
-        position: fixed;
-        top: 0; left: 0;
-        width: 100%; height: 100%;
-        background: rgba(0,0,0,0.6);
-        z-index: -1;
-    }
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: -1;
+        }
 
-    .hero {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        align-items: center;
-        gap: 40px;
-        width: 90%;
-        max-width: 1200px;
-        margin: 60px auto;
-    }
+        /* HERO */
 
-    /* Lado esquerdo */
-    .hero-left {
-        flex: 1;
-        min-width: 300px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        gap: 20px;
-    }
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            width: 90%;
+            max-width: 1200px;
+            margin: 60px auto;
+        }
 
-    .hero-left h1 { font-size: 2em; color: #B0C4DE; }
-    .hero-left p { color: #D3D3D3; }
+        .hero-left {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 20px;
+        }
 
-    .foto-container {
-        width: 280px;
-        height: 280px;
-        border-radius: 50%;
-        overflow: hidden;
-        border: 5px solid #B0C4DE;
-        box-shadow: 0 0 20px #B0C4DE;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
+        .hero-left h1 {
+            color: #B0C4DE;
+        }
 
-    .foto-container img { width: 100%; height: 100%; object-fit: cover; }
+        .hero-left p {
+            color: #D3D3D3;
+        }
 
-    .titulo-icones {
-        font-size: 1.4em;
-        color: #B0C4DE;
-        letter-spacing: 1px;
-    }
+        .foto-container {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid #B0C4DE;
+            box-shadow: 0 0 20px #B0C4DE;
+        }
 
-    .icon-container {
-        display: flex;
-        gap: 35px;
-        justify-content: center;
-        font-size: 3em;
-    }
+        .foto-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
 
-    .icon-html { color: #E34F26; }
-    .icon-css { color: #1572B6; }
-    .icon-js { color: #F7DF1E; }
-    .icon-github { color: #D3D3D3; }
+        .titulo-icones {
+            color: #B0C4DE;
+            letter-spacing: 1px;
+        }
 
-    .icon-container a { transition: transform 0.3s; }
-    .icon-container a:hover { transform: scale(1.2); color: #87CEFA; }
+        .icon-container {
+            display: flex;
+            gap: 35px;
+            font-size: 3em;
+        }
 
-    /* Lado direito */
-    .hero-right {
-        flex: 1;
-        min-width: 300px;
-        display: flex;
-        justify-content: center;
-    }
+        .icon-html {
+            color: #E34F26;
+        }
 
-    .card-sobre {
-        background: rgba(0,0,0,0.8);
-        border-radius: 15px;
-        padding: 25px;
-        text-align: center;
-        max-width: 400px;
-        color: white;
-        box-shadow: 0 0 20px #B0C4DE;
-    }
+        .icon-css {
+            color: #1572B6;
+        }
 
-    .card-sobre h2 { color: #B0C4DE; margin-bottom: 15px; }
-    .card-sobre p { font-size: 1em; line-height: 1.5; }
+        .icon-js {
+            color: #F7DF1E;
+        }
 
-    .button-container {
-        margin-top: 20px;
-        display: flex;
-        justify-content: center;
-        gap: 15px;
-        flex-wrap: wrap;
-    }
+        .icon-github {
+            color: #D3D3D3;
+        }
 
-    .btn {
-        padding: 12px 25px;
-        border: 2px solid #B0C4DE;
-        border-radius: 25px;
-        background: rgba(176,196,222,0.2);
-        color: white;
-        font-size: 1em;
-        cursor: pointer;
-        transition: background 0.3s, color 0.3s;
-    }
+        .icon-container a:hover {
+            transform: scale(1.2);
+            color: #87CEFA;
+        }
 
-    .btn:hover { background: #4682B4; color: white; }
+        /* SOBRE */
 
-    /* Modais */
-    .modal {
-        display: none;
-        position: fixed;
-        z-index: 1000;
-        left: 0; top: 0;
-        width: 100%; height: 100%;
-        background-color: rgba(0,0,0,0.6);
-        justify-content: center;
-        align-items: center;
-    }
+        .hero-right {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            justify-content: center;
+        }
 
-    .modal-content {
-        background-color: #1a1a1a;
-        border: 2px solid #B0C4DE;
-        border-radius: 15px;
-        padding: 20px;
-        width: 90%;
-        max-width: 500px;
-        color: #B0C4DE;
-        position: relative;
-        box-shadow: 0 0 20px #B0C4DE;
-    }
+        .card-sobre {
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 15px;
+            padding: 25px;
+            max-width: 400px;
+            box-shadow: 0 0 20px #B0C4DE;
+        }
 
-    .fechar {
-        position: absolute;
-        top: 15px;
-        right: 20px;
-        font-size: 2em;
-        color: #B0C4DE;
-        cursor: pointer;
-        font-weight: bold;
-    }
+        .card-sobre h2 {
+            color: #B0C4DE;
+            text-align: center;
+        }
 
-    /* Projetos */
-    .projetos { width: 100%; text-align: center; padding: 60px 0; color: #B0C4DE; }
-    .titulo-projetos { font-size: 2.2em; margin-bottom: 40px; letter-spacing: 2px; }
-    .cards-projetos {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 25px;
-        justify-content: center;
-    }
+        ul {
+            padding-left: 15px;
+        }
 
-    .card-projeto {
-        background: rgba(0,0,0,0.6);
-        border: 2px solid #B0C4DE;
-        border-radius: 20px;
-        width: 260px;
-        padding: 18px;
-        text-align: center;
-        transition: 0.3s;
-    }
+        li {
+            text-align: justify;
+            margin-bottom: 15px;
+        }
 
-    .card-projeto:hover { transform: scale(1.05); box-shadow: 0 0 20px #4682B4; }
-    .card-projeto img { width: 100%; height: 150px; object-fit: cover; border-radius: 12px; margin-bottom: 15px; }
-    .card-projeto h3 { margin-bottom: 10px; font-size: 1.2em; color: #D3D3D3; }
-    .card-projeto p { color: #D3D3D3; font-size: 0.9em; margin-bottom: 15px; }
-    .card-projeto .btn { padding: 10px 20px; border: 2px solid #B0C4DE; background: rgba(176,196,222,0.2); border-radius: 25px; color: white; cursor: pointer; transition: 0.3s ease; text-decoration: none; display: inline-block; }
-    .card-projeto .btn:hover { background: #4682B4; color: white; }
+        /* BOTÕES */
 
-    @media (max-width: 768px) {
-        .hero { flex-direction: column; align-items: center; }
-        .cards-projetos { flex-direction: column; align-items: center; }
-    }
-</style>
+        .button-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: 2px solid #B0C4DE;
+            border-radius: 25px;
+            background: rgba(176, 196, 222, 0.2);
+            color: white;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background 0.3s, color 0.3s;
+            text-decoration: none;
+        }
+
+
+        .btn:hover {
+            background: #4682B4;
+        }
+
+        /* MODAL */
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: #1a1a1a;
+            border: 2px solid #B0C4DE;
+            padding: 20px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+        }
+
+        .fechar {
+            float: right;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        /* PROJETOS */
+
+        .projetos {
+            padding: 60px 0;
+            text-align: center;
+            color: #B0C4DE;
+        }
+
+        .cards-projetos {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            justify-content: center;
+        }
+
+        .card-projeto {
+            width: 260px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 2px solid #B0C4DE;
+            border-radius: 20px;
+            padding: 18px;
+            transition: 0.3s;
+        }
+
+        .card-projeto:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px #4682B4;
+        }
+
+        .card-projeto img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .card-projeto h3 {
+            color: #D3D3D3;
+        }
+
+        .card-projeto p {
+            color: #D3D3D3;
+            font-size: 0.9em;
+        }
+
+        @media(max-width:768px) {
+            .hero {
+                flex-direction: column;
+            }
+
+            .cards-projetos {
+                flex-direction: column;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-<!-- Seção Hero -->
-<section class="hero">
-    <div class="hero-left">
-        <div class="texto">
+    <!-- HERO -->
+    <section class="hero">
+
+        <div class="hero-left">
+
             <h1>Olá, Seja Bem-vindo(a)!</h1>
             <p>Aqui você pode conhecer meus projetos e o meu trabalho.</p>
+
+            <div class="foto-container">
+                <img src="imagens/EU-PORTIFOLIO.jpeg">
+            </div>
+
+            <h2 class="titulo-icones">FRONT-END DEVELOPER</h2>
+
+            <div class="icon-container">
+                <a href="html-projeto/index.html" target="_blank">
+                    <i class="fab fa-html5 icon-html"></i>
+                </a>
+
+                <a href="css-projeto/index.html" target="_blank">
+                    <i class="fab fa-css3-alt icon-css"></i>
+                </a>
+
+                <a href="js-projeto/index.html" target="_blank">
+                    <i class="fab fa-js icon-js"></i>
+                </a>
+
+                <a href="https://github.com/vcvanessacorrea" target="_blank">
+                    <i class="fab fa-github icon-github"></i>
+                </a>
+            </div>
+
+
         </div>
 
-        <div class="foto-container">
-            <img src="imagens/EU-PORTIFOLIO.jpeg" alt="Foto Vanessa Corrêa">
-        </div>
+        <div class="hero-right">
 
-        <h2 class="titulo-icones">DEVELOPER FRONT-END</h2>
-        <div class="icon-container">
-            <a href="html-projeto/index.html" target="_blank" class="icon-html"><i class="fab fa-html5"></i></a>
-            <a href="css-projeto/index.html" target="_blank" class="icon-css"><i class="fab fa-css3-alt"></i></a>
-            <a href="js-projeto/index.html" target="_blank" class="icon-js"><i class="fab fa-js"></i></a>
-            <a href="https://github.com/vcvanessacorrea" target="_blank" class="icon-github"><i class="fab fa-github"></i></a>
-        </div>
-    </div>
+            <div class="card-sobre">
+                <h2>Sobre Mim</h2>
 
-    <div class="hero-right">
-        <div class="card-sobre">
-            <h2>Sobre Mim</h2>
-            <p>Olá, me chamo Vanessa Corrêa e atualmente estudo HTML, CSS, JS e REACT com foco na criação de interfaces web modernas, responsivas e voltadas à boa experiência do usuário.</p>
-            <div class="button-container">
-                <button class="btn" onclick="abrirModal('soft-skills')">Soft Skills</button>
-                <button class="btn" onclick="abrirModal('contato')">Contato</button>
+                <ul>
+                    <li>
+                        Sou Desenvolvedora Front-end com foco em criar interfaces modernas, responsivas e
+                        acessíveis.Tenho experiência no desenvolvimento de projetos utilizando HTML, CSS, JavaScript e
+                        React, buscando sempre escrever código limpo e organizado.
+                    </li>
+
+                    <li>
+                        Estou em constante evolução, aprimorando minhas habilidades e construindo soluções que unem
+                        design e funcionalidade.
+                    </li>
+                </ul>
+
+                <div class="button-container">
+                    <button class="btn" onclick="abrirModal('soft')">Soft Skills</button>
+                    <button class="btn" onclick="abrirModal('contato')">Contato</button>
+                </div>
+
             </div>
         </div>
+
+    </section>
+
+    <!-- PROJETOS -->
+
+    <section class="projetos">
+        <h2>PROJETOS</h2>
+
+        <div class="cards-projetos">
+
+            <div class="card-projeto">
+                <img src="https://images.pexels.com/photos/8938660/pexels-photo-8938660.jpeg">
+                <h3>E-commerce</h3>
+                <a href="projetos/ecommerce/index.html" class="btn">Ver Projeto</a>
+            </div>
+
+            <div class="card-projeto">
+                <img src="https://images.pexels.com/photos/1855214/pexels-photo-1855214.jpeg">
+                <h3>Cafeteria</h3>
+                <a href="projetos/cafeteria/index.html" class="btn">Ver Projeto</a>
+            </div>
+
+            <div class="card-projeto">
+                <img src="https://images.pexels.com/photos/34862508/pexels-photo-34862508.jpeg">
+                <h3>Dashboard</h3>
+                <a href="projetos/dashboard/index.html" class="btn">Ver Projeto</a>
+            </div>
+
+            <div class="card-projeto">
+                <img src="https://images.pexels.com/photos/3584973/pexels-photo-3584973.jpeg">
+                <h3>Login</h3>
+                <a href="projetos/login/index.html" class="btn">Ver Projeto</a>
+            </div>
+
+            <div class="card-projeto">
+                <img src="https://images.pexels.com/photos/7991579/pexels-photo-7991579.jpeg">
+                <h3>Streaming</h3>
+                <p>Cards de filmes e séries</p>
+                <a href="CARDS/streaming.html" class="btn">Ver Projeto</a>
+            </div>
+
+            <div class="card-projeto">
+                <img src="https://images.pexels.com/photos/5632402/pexels-photo-5632402.jpeg">
+                <h3>Produtos</h3>
+                <p>Cards de produtos</p>
+                <a href="CARDS/produtos.html" class="btn">Ver Projeto</a>
+            </div>
+
+            <div class="card-projeto">
+                <img src="https://images.pexels.com/photos/4386368/pexels-photo-4386368.jpeg">
+                <h3>Planos</h3>
+                <p>Planos e preços</p>
+                <a href="CARDS/planos-preços.html" class="btn">Ver Projeto</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- MODAIS -->
+
+    <div id="soft" class="modal">
+        <div class="modal-content">
+            <span class="fechar" onclick="fecharModal('soft')">&times;</span>
+            <ul>
+                <li>Trabalho em equipe</li>
+                <li>Criatividade</li>
+                <li>Organização</li>
+                <li>Empatia</li>
+            </ul>
+        </div>
     </div>
-</section>
 
-<!-- Modais -->
-<div id="soft-skills" class="modal">
-    <div class="modal-content">
-        <span class="fechar" onclick="fecharModal('soft-skills')">&times;</span>
-        <h2>Soft Skills</h2>
-        <ul>
-            <li>🤝 Trabalho em equipe</li>
-            <li>🎨 Criatividade</li>
-            <li>💪 Resiliência</li>
-            <li>❤️ Empatia</li>
-            <li>📅 Organização</li>
-        </ul>
-    </div>
-</div>
-
-<div id="contato" class="modal">
-    <div class="modal-content">
-        <span class="fechar" onclick="fecharModal('contato')">&times;</span>
-        <h2>Contato</h2>
-        <ul>
-            <li> Gmail: vcvanessacorreabr@gmail.com</li>
-            <li> Celular: (92) 99110-5142</li>
-            <li> Linkedin: <a href="https://www.linkedin.com/in/vcvanessacorrea/" target="_blank" style="color: #B0C4DE;">vanessacorrea</a></li>
-        </ul>
-    </div>
-</div>
-
-<!-- Projetos -->
-<section id="projetos" class="projetos">
-    <h2 class="titulo-projetos">PROJETOS</h2>
-    <div class="cards-projetos">
-        <div class="card-projeto">
-            <img src="https://images.pexels.com/photos/8938660/pexels-photo-8938660.jpeg" alt="E-commerce Simples">
-            <h3>E-commerce Simples</h3>
-            
-            <a href="projetos/ecommerce/index.html" target="_blank" class="btn">Ver Projeto</a>
-        </div>
-
-        <div class="card-projeto">
-            <img src="https://images.pexels.com/photos/1855214/pexels-photo-1855214.jpeg" alt="Cafeteria">
-            <h3>Cafeteria</h3>
-           
-            <a href="projetos/cafeteria/index.html" target="_blank" class="btn">Ver Projeto</a>
-        </div>
-
-        <div class="card-projeto">
-            <img src="https://images.pexels.com/photos/34862508/pexels-photo-34862508.jpeg" alt="Dashboard Financeiro">
-            <h3>Dashboard Financeiro</h3>
-          
-            <a href="projetos/dashboard/index.html" target="_blank" class="btn">Ver Projeto</a>
-        </div>
-
-        <div class="card-projeto">
-            <img src="https://images.pexels.com/photos/3584973/pexels-photo-3584973.jpeg" alt="Login Page">
-            <h3>Login</h3>
-            
-            <a href="projetos/login/index.html" target="_blank" class="btn">Ver Projeto</a>
+    <div id="contato" class="modal">
+        <div class="modal-content">
+            <span class="fechar" onclick="fecharModal('contato')">&times;</span>
+            <ul>
+                <li>Email: vcvanessacorreabr@gmail.com</li>
+                <li>Celular: (92) 99110-5142</li>
+            </ul>
         </div>
     </div>
 
+    <script>
+        function abrirModal(id) {
+            document.getElementById(id).style.display = "flex";
+        }
 
- <!-- SESSÃO DE CARDS -->
-<section id="cards" class="projetos">
-    <h2 class="titulo-projetos">CARDS</h2>
-    
-    <div class="cards-projetos">
-
-        <!-- CARD FILMES -->
-        <div class="card-projeto">
-            <img src="https://images.pexels.com/photos/7991579/pexels-photo-7991579.jpeg" alt="CineStream">
-            <h3>Streaming</h3>
-            <p>Cards de filmes e séries estilo streaming.</p>
-            <a href="CARDS/streaming.html" target="_blank" class="btn">Ver Cards</a>
-        </div>
-
-        <!-- CARD PLATAFORMA DE PRODUTOS -->
-        <div class="card-projeto">
-            <img src="https://images.pexels.com/photos/5632402/pexels-photo-5632402.jpeg" alt="Produtos">
-            <h3>Plataforma de Produtos</h3>
-            <p>Cards de Produtos</p></p>
-            <a href="CARDS/produtos.html" target="_blank" class="btn">Ver Cards</a>
-        </div>
-
-        <!-- CARD PLANOS -->
-        <div class="card-projeto">
-            <img src="https://images.pexels.com/photos/4386368/pexels-photo-4386368.jpeg" alt="Planos e Preços">
-            <h3>Card de Planos e Preços</h3>
-            <p>Seção de assinaturas e planos.</p>
-            <a href="CARDS/planos-preços.html" target="_blank" class="btn">Ver Cards</a>
-        </div>
-
-    </div>
-</section>
-
-
-<script>
-function abrirModal(id) { document.getElementById(id).style.display = "flex"; }
-function fecharModal(id) { document.getElementById(id).style.display = "none"; }
-
-window.onclick = function (event) {
-    const modais = document.querySelectorAll(".modal");
-    modais.forEach(modal => {
-        if (event.target === modal) { modal.style.display = "none"; }
-    });
-}
-</script>
+        function fecharModal(id) {
+            document.getElementById(id).style.display = "none";
+        }
+    </script>
 
 </body>
+
 </html>
